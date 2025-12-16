@@ -1,0 +1,17 @@
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/database.js";
+
+export const Product = sequelize.define("Product", {
+    name: {
+        type: DataTypes.STRING, allowNull: false
+    },
+    price: {
+        type: DataTypes.FLOAT, allowNull: false
+    },
+    stock: {
+        type: DataTypes.INTEGER, defaultValue: 0
+    },
+    isDeleted: {
+        type: DataTypes.BOOLEAN, defaultValue: false
+    }
+});
